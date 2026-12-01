@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -9,6 +10,7 @@ namespace minutnik;
 public partial class MainWindow : Window
 {
     private readonly DispatcherTimer _timer;
+    private readonly List<string> _history = new();
     private readonly CultureInfo _polish = CultureInfo.GetCultureInfo("pl-PL");
     private int _workSeconds;
     private int _breakSeconds;
@@ -126,6 +128,8 @@ public partial class MainWindow : Window
         if (_isWorkPhase)
         {
             _cycles++;
+            _history.Add($"{DateTime.Now:HH:mm} — cykl {_cycles}");
+            HistoryList.ItemsSource = _history.ToArray();
             _isWorkPhase = false;
             _remainingSeconds = _breakSeconds; // przerwa rusza sama, timer nie staje
             _message = null;

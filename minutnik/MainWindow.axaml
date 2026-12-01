@@ -26,5 +26,8 @@
             <Button Name="StartPauseButton" Content="Start" Width="120" />
             <Button Name="ResetButton" Content="Wyzeruj" Width="120" />
         </StackPanel>
+
+        <TextBlock Text="Historia ukończonych cykli:" />
+        <ListBox Name="HistoryList" />
     </StackPanel>
 </Window>
