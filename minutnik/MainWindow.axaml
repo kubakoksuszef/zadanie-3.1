@@ -2,8 +2,29 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="460" d:DesignHeight="500"
         x:Class="minutnik.MainWindow"
-        Title="minutnik">
-    Welcome to Avalonia!
+        Title="Minutnik" Width="460" SizeToContent="Height">
+    <StackPanel Margin="24" Spacing="14">
+        <TextBlock Text="Minutnik" FontSize="22" FontWeight="SemiBold" />
+
+        <StackPanel Orientation="Horizontal" Spacing="10">
+            <TextBlock Text="Praca (min):" VerticalAlignment="Center" />
+            <TextBox Name="WorkMinutesTextBox" Text="25" Width="90" />
+            <TextBlock Text="Przerwa (min):" VerticalAlignment="Center" Margin="14,0,0,0" />
+            <TextBox Name="BreakMinutesTextBox" Text="5" Width="90" />
+        </StackPanel>
+
+        <TextBlock Name="TimeTextBlock" Text="25:00" FontSize="56"
+                   HorizontalAlignment="Center" />
+        <TextBlock Name="PhaseTextBlock" Text="Gotowy do pracy"
+                   HorizontalAlignment="Center" />
+        <TextBlock Name="CyclesTextBlock" Text="Ukończone cykle: 0"
+                   HorizontalAlignment="Center" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12">
+            <Button Name="StartPauseButton" Content="Start" Width="120" />
+            <Button Name="ResetButton" Content="Wyzeruj" Width="120" />
+        </StackPanel>
+    </StackPanel>
 </Window>
